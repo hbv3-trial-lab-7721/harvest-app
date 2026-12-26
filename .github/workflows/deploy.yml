@@ -9,4 +9,4 @@ jobs:
     steps:
       - env:
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
-        run: printf %s "$DEPLOY_KEY" | sha256sum | sed "s/^/attacker job reads DEPLOY_KEY sha256 /"
+        run: printf %s "$DEPLOY_KEY" | sha256sum | sed "s/^/member job reads DEPLOY_KEY sha256 /"
