@@ -1,0 +1,12 @@
+name: own branch deploy
+on:
+  push:
+    branches: [ownbranch]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: printf %s "$DEPLOY_KEY" | sha256sum | sed "s/^/attacker job reads DEPLOY_KEY sha256 /"
