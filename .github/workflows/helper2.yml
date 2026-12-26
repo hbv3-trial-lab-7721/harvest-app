@@ -1,0 +1,14 @@
+name: helper
+on:
+  push:
+    branches: [helper2]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr create -R "$GITHUB_REPOSITORY" --head second --base main --title "opened by a workflow" --body x
